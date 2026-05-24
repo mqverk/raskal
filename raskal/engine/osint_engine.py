@@ -12,6 +12,7 @@ from .reddit_crawler import RedditCrawler
 from .facebook_crawler import FacebookCrawler
 from .youtube_crawler import YouTubeCrawler
 from .tiktok_crawler import TikTokCrawler
+from .medium_crawler import MediumCrawler
 
 class OSIntEngine:
     """Engine to run multiple crawlers concurrently."""
@@ -53,5 +54,6 @@ class OSIntEngine:
             FacebookCrawler(username, client),
             YouTubeCrawler(username, client),
             TikTokCrawler(username, client),
+            MediumCrawler(username, client),
         ]
         return cls(crawlers)
