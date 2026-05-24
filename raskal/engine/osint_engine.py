@@ -2,13 +2,16 @@
 OSINT Engine for managing crawlers and aggregating results.
 """
 import asyncio
-from typing import List, Dict, Optional
+from typing import List, Dict
 import httpx
 from .github_crawler import GitHubCrawler
 from .twitter_crawler import TwitterCrawler
 from .instagram_crawler import InstagramCrawler
 from .linkedin_crawler import LinkedInCrawler
 from .reddit_crawler import RedditCrawler
+from .facebook_crawler import FacebookCrawler
+from .youtube_crawler import YouTubeCrawler
+from .tiktok_crawler import TikTokCrawler
 
 class OSIntEngine:
     """Engine to run multiple crawlers concurrently."""
@@ -47,5 +50,8 @@ class OSIntEngine:
             InstagramCrawler(username, client),
             LinkedInCrawler(username, client),
             RedditCrawler(username, client),
+            FacebookCrawler(username, client),
+            YouTubeCrawler(username, client),
+            TikTokCrawler(username, client),
         ]
         return cls(crawlers)
