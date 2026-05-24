@@ -1,0 +1,51 @@
+"""
+OSINT Engine for managing crawlers and aggregating results.
+"""
+import asyncio
+from typing import List, Dict, Optional
+import httpx
+from .github_crawler import GitHubCrawler
+from .twitter_crawler import TwitterCrawler
+from .instagram_crawler import InstagramCrawler
+from .linkedin_crawler import LinkedInCrawler
+from .reddit_crawler import RedditCrawler
+
+class OSIntEngine:
+    """Engine to run multiple crawlers concurrently."""
+
+    def __init__(self, crawlers: List):
+        self.crawlers = crawlers
+
+    async def run(self) -> List[Dict]:
+        """Run all crawlers concurrently and return results."""
+        tasks = [crawler.check() for crawler in self.crawlers]
+        results = await asyncio.gather(*tasks, return_exceptions=True)
+        
+        # Filter out exceptions and None results
+        valid_results = []
+        for result in results:
+            if isinstance(result, Exception):
+                # Log the exception or handle as needed
+                continue
+            if result is not None:
+                valid_results.append(result)
+        return valid_results
+
+    @classmethod
+    def create_default_engine(cls, username: str) -> "OSIntEngine":
+        """Create an engine with a default set of crawlers."""
+        # Create a shared HTTP client
+        client = httpx.AsyncClient(
+            headers={"User-Agent": "raskal/0.1.0 (OSINT Tool)"},
+            follow_redirects=True,
+            timeout=httpx.Timeout(10.0)
+        )
+        
+        crawlers = [
+            GitHubCrawler(username, client),
+            TwitterCrawler(username, client),
+            InstagramCrawler(username, client),
+            LinkedInCrawler(username, client),
+            RedditCrawler(username, client),
+        ]
+        return cls(crawlers)
