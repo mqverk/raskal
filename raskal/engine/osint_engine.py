@@ -15,6 +15,9 @@ from .tiktok_crawler import TikTokCrawler
 from .medium_crawler import MediumCrawler
 from .dev_to_crawler import DevToCrawler
 from .pinterest_crawler import PinterestCrawler
+from .gitlab_crawler import GitLabCrawler
+from .stackoverflow_crawler import StackOverflowCrawler
+from .behance_crawler import BehanceCrawler
 
 class OSIntEngine:
     """Engine to run multiple crawlers concurrently."""
@@ -59,5 +62,8 @@ class OSIntEngine:
             MediumCrawler(username, client),
             DevToCrawler(username, client),
             PinterestCrawler(username, client),
+            GitLabCrawler(username, client),
+            StackOverflowCrawler(username, client),
+            BehanceCrawler(username, client),
         ]
         return cls(crawlers)
